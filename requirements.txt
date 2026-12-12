@@ -12,3 +12,4 @@ aiosqlite==0.21.0
 twilio==9.4.1
 PyJWT==2.13.0
 cryptography==49.0.0
+markdown==3.11.4
