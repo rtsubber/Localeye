@@ -1832,7 +1832,13 @@ async def phone_verify(
                 from twilio.rest import Client
                 maya_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
                 
-                MAYA_WS_URL = "wss://ron-system-product-name.tail38a93d.ts.net/maya/ws"
+                # Set MAYA_WS_URL in the environment. The endpoint is deliberately not
+                # hardcoded: this file is public, and a public repo should not name a
+                # private host.
+                MAYA_WS_URL = os.environ.get("MAYA_WS_URL", "")
+                if not MAYA_WS_URL:
+                    logger.warning("MAYA_WS_URL not set; skipping outbound Maya call")
+                    return
                 
                 # Create outbound call that streams to Maya's WebSocket
                 # Maya will see callType=verification and use conversational AI
